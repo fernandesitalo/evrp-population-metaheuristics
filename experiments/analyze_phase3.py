@@ -717,6 +717,9 @@ def main() -> None:
     parser.add_argument("--seeds", default="")
     parser.add_argument("--dissertation", action="store_true",
                         help="also regenerate dissertation tables and vector figures")
+    parser.add_argument("--dissertation-dir", default="",
+                        help="write dissertation tables to <dir>/tabelas and figures to <dir>/imagens "
+                             "(e.g. a clone of the dissertation repository); implies --dissertation")
     args = parser.parse_args()
 
     repo = Path(__file__).resolve().parents[1]
@@ -744,9 +747,19 @@ def main() -> None:
     if "protocol" in df.columns and df["protocol"].notna().any():
         protocol = str(df["protocol"].dropna().iloc[0])
 
-    dissertation_tables = repo / "dissertation" / "estrutura" / "tabelas"
-    dissertation_figures = repo / "dissertation" / "estrutura" / "imagens"
-    if args.dissertation and not (repo / "dissertation").is_dir():
+    if args.dissertation_dir:
+        args.dissertation = True
+        dissertation_root = Path(args.dissertation_dir)
+        if not dissertation_root.is_absolute():
+            dissertation_root = repo / dissertation_root
+        dissertation_tables = dissertation_root / "tabelas"
+        dissertation_figures = dissertation_root / "imagens"
+        dissertation_tables.mkdir(parents=True, exist_ok=True)
+        dissertation_figures.mkdir(parents=True, exist_ok=True)
+    else:
+        dissertation_tables = repo / "dissertation" / "estrutura" / "tabelas"
+        dissertation_figures = repo / "dissertation" / "estrutura" / "imagens"
+    if args.dissertation and not args.dissertation_dir and not (repo / "dissertation").is_dir():
         print("dissertation/ not found; skipping dissertation tables and figures")
         args.dissertation = False
 

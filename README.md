@@ -60,7 +60,7 @@ python3 experiments/analyze_phase3.py --protocol official --suite cs_ablation --
 
 ## Official benchmark, on GitHub Actions
 
-The workflow `.github/workflows/benchmark-official.yml` runs only when started manually (`workflow_dispatch`); it never runs on push or pull request. It builds the solver, runs the benchmark in parallel shards, aggregates the results and, if `open_pr` is true, opens a pull request with the regenerated files under `experiments/results/`.
+The workflow `.github/workflows/benchmark-official.yml` runs only when started manually (`workflow_dispatch`); it never runs on push or pull request. It builds the solver, runs the benchmark in parallel shards (each shard job is limited to 360 minutes), aggregates the results and commits them directly to `main` under `experiments/results/`. The dissertation tables (`.tex`) and figures (`.pdf`) are also written to `experiments/results/dissertation/{tabelas,imagens}`. If the repository secret `PRIVATE_REPO_TOKEN` is set, the workflow then copies those tables and figures into `dissertation/estrutura/{tabelas,imagens}` of the private repository `fernandesitalo/MasterDegree` and commits them to its `main`. The `open_pr` input is kept for compatibility but unused.
 
 From the GitHub page: **Actions -> Official EVRP benchmark -> Run workflow**.
 
@@ -68,14 +68,16 @@ From the command line:
 
 ```bash
 gh workflow run benchmark-official.yml -R fernandesitalo/evrp-population-metaheuristics \
-  -f suite=all -f protocol=official -f seeds=1-20 -f open_pr=true
+  -f suite=all -f protocol=official -f seeds=1-20
 ```
 
 Quick smoke run: `suite=champion_only`, `protocol=fast`, `seeds=1-2`.
 
+The `CI` workflow (`.github/workflows/ci.yml`) builds the Release binaries and runs the unit tests on every push and pull request.
+
 ## Layout
 
-- `brkga/`: BRKGA engine (BRKGA API) and EVRP decoders
+- `brkga/`: BRKGA engine and EVRP decoders
 - `genetic-algorithm/`: GA / GSGA / GSGA-RVND loop
 - `strategies-pieces/`: clustering, crossover, mutation, local search/RVND, charging-station insertion, fleet repair
 - `commons/`: instance loading, routes, feasibility, penalty, fleet rule, official verifier
@@ -83,3 +85,9 @@ Quick smoke run: `suite=champion_only`, `protocol=fast`, `seeds=1-2`.
 - `experiments/`: Phase 3 runner, aggregation, analysis, BKS table and results
 - `scripts/`: Phase 2 / 2.5 comparison scripts and quick sanity checks
 - `docs/`: benchmark notes and the BKS compilation
+
+## Third-party code
+
+The BRKGA engine is **brkgaAPI** by Rodrigo F. Toso and Mauricio G. C. Resende. It is not stored in this repository: CMake downloads the official source archive at configure time from <https://mauricio.resende.info/src/brkgaAPI/> (`brkgaAPI-src.tar.gz`, checked by SHA-256). According to the authors' page, brkgaAPI can be used freely for research purposes; commercial use may require a license. The archive also contains `MTRand.h` (Mersenne Twister), copyright Makoto Matsumoto, Takuji Nishimura and Richard J. Wagner, BSD license.
+
+> R. F. Toso and M. G. C. Resende. A C++ application programming interface for biased random-key genetic algorithms. *Optimization Methods and Software*, 30(1):81-93, 2015.

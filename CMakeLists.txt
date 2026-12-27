@@ -3,6 +3,21 @@ project(MasterDegree)
 
 set(CMAKE_CXX_STANDARD 17)
 
+# Third-party BRKGA framework: brkgaAPI by Rodrigo F. Toso and Mauricio G. C. Resende.
+# It is not vendored; CMake downloads the official source archive at configure time.
+include(FetchContent)
+FetchContent_Declare(brkgaapi
+        URL https://mauricio.resende.info/src/brkgaAPI/brkgaAPI-src.tar.gz
+        URL_HASH SHA256=1a66c1b463d4cf8c24fa26c019550111fa4640c751291eb7186dd6d43bd8fd50
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(brkgaapi)
+# Expose the headers under brkgaAPI/src/ so the existing #include "brkgaAPI/src/..." paths keep working.
+set(BRKGAAPI_INCLUDE_DIR ${CMAKE_BINARY_DIR}/_third_party)
+file(MAKE_DIRECTORY ${BRKGAAPI_INCLUDE_DIR}/brkgaAPI)
+file(COPY ${brkgaapi_SOURCE_DIR}/ DESTINATION ${BRKGAAPI_INCLUDE_DIR}/brkgaAPI/src)  # CMake strips the archive top-level src/
+
+
 add_executable(MasterDegree
         main.cpp
         commons/Coord.h
@@ -79,8 +94,6 @@ add_executable(MasterDegree
         brkga/decoders/sampleDecoder/SampleDecoder.cpp
         brkga/decoders/DpDecoder.cpp
         brkga/BrkgaEvrp.cpp
-        brkga/brkgaAPI/src/MTRand.h
-        brkga/brkgaAPI/src/Population.cpp
         brkga/decoders/AbstractDecoder.h
         brkga/decoders/OptimalSplitDecoder.cpp
         brkga/decoders/SimpleDecoder.cpp
@@ -152,8 +165,10 @@ add_executable(evrp_tests
         brkga/decoders/OptimalSplitDecoder.cpp
         brkga/decoders/SimpleDecoder.cpp
         brkga/BrkgaEvrp.cpp
-        brkga/brkgaAPI/src/Population.cpp
         tests/EvrpUnitTests.cpp
 )
 target_compile_definitions(evrp_tests PRIVATE EVRP_TEST_MAIN)
 add_test(NAME evrp_unit_tests COMMAND evrp_tests WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+
+target_include_directories(MasterDegree PRIVATE ${BRKGAAPI_INCLUDE_DIR})
+target_include_directories(evrp_tests PRIVATE ${BRKGAAPI_INCLUDE_DIR})

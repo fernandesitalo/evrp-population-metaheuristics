@@ -18,6 +18,8 @@ def main() -> None:
     parser.add_argument("--seeds", default="1-20")
     parser.add_argument("--dissertation", action="store_true", default=True)
     parser.add_argument("--no-dissertation", action="store_false", dest="dissertation")
+    parser.add_argument("--dissertation-dir", default="",
+                        help="write dissertation tables/figures under <dir>/{tabelas,imagens}")
     args = parser.parse_args()
 
     repo = Path(__file__).resolve().parents[1]
@@ -32,6 +34,8 @@ def main() -> None:
     ]
     if args.dissertation:
         cmd.append("--dissertation")
+    if args.dissertation_dir:
+        cmd.extend(["--dissertation-dir", args.dissertation_dir])
     subprocess.check_call(cmd, cwd=str(repo))
 
 

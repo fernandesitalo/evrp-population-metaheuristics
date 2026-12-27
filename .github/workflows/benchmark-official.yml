@@ -1,0 +1,277 @@
+name: Official EVRP benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Benchmark suite to run
+        type: choice
+        required: true
+        default: factorial
+        options:
+          - factorial
+          - cs_ablation
+          - champion_only
+          - all
+      protocol:
+        description: Stopping protocol
+        type: choice
+        required: true
+        default: official
+        options:
+          - official
+          - fast
+      seeds:
+        description: Seed list or inclusive range
+        type: string
+        required: true
+        default: "1-20"
+      open_pr:
+        description: Unused (kept for compatibility). Results are committed directly to main.
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark-official
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.matrix.outputs.shards }}
+    steps:
+      - name: Build benchmark shard matrix
+        id: matrix
+        env:
+          SUITE: ${{ inputs.suite }}
+          PROTOCOL: ${{ inputs.protocol }}
+          SEEDS: ${{ inputs.seeds }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+
+          instances = [
+              "E-n22-k4", "E-n23-k3", "E-n30-k3", "E-n33-k4", "E-n51-k5", "E-n76-k7", "E-n101-k8",
+              "X-n143-k7", "X-n214-k11", "X-n351-k40", "X-n459-k26", "X-n573-k30", "X-n685-k75",
+              "X-n749-k98", "X-n819-k171", "X-n916-k207", "X-n1001-k43",
+          ]
+          ablation_instances = [name for name in instances if name.startswith("E-") or name in {"X-n143-k7", "X-n214-k11", "X-n459-k26"}]
+          core = [
+              ("brkga-simple", "greedy", "none"),
+              ("brkga-dp", "greedy", "none"),
+              ("brkga-opt", "greedy", "none"),
+              ("brkga-opt", "hybrid", "rvnd"),
+              ("ga", "greedy", "none"),
+              ("gsga", "greedy", "none"),
+              ("gsga-rvnd", "greedy", "rvnd"),
+              ("gsga-rvnd", "hybrid", "rvnd"),
+          ]
+          champion = [("gsga-rvnd", "hybrid", "rvnd")]
+          ablation = [("gsga-rvnd", strategy, "rvnd") for strategy in ("greedy", "dp", "dijkstra", "hybrid")]
+          large = {
+              "X-n351-k40", "X-n459-k26", "X-n573-k30", "X-n685-k75",
+              "X-n749-k98", "X-n819-k171", "X-n916-k207", "X-n1001-k43",
+          }
+
+          def parse_seeds(spec):
+              seeds = []
+              for token in spec.split(","):
+                  token = token.strip()
+                  if not token:
+                      continue
+                  if "-" in token:
+                      start, end = token.split("-", 1)
+                      seeds.extend(range(int(start), int(end) + 1))
+                  else:
+                      seeds.append(int(token))
+              return seeds
+
+          suite = os.environ["SUITE"]
+          protocol = os.environ["PROTOCOL"]
+          seeds = parse_seeds(os.environ["SEEDS"])
+          jobs = []
+
+          def add_jobs(suite_name, selected_instances, configs):
+              for instance in selected_instances:
+                  if protocol != "official":
+                      jobs.append({
+                          "suite": suite_name,
+                          "instance": instance,
+                          "algorithm": "",
+                          "cs_strategy": "",
+                          "local_search": "",
+                          "seeds": ",".join(str(s) for s in seeds),
+                      })
+                      continue
+                  chunk = 10 if instance in large else len(seeds)
+                  for algorithm, cs_strategy, local_search in configs:
+                      for start in range(0, len(seeds), chunk):
+                          block = seeds[start:start + chunk]
+                          jobs.append({
+                              "suite": suite_name,
+                              "instance": instance,
+                              "algorithm": algorithm,
+                              "cs_strategy": cs_strategy,
+                              "local_search": local_search,
+                              "seeds": ",".join(str(s) for s in block),
+                          })
+
+          if suite in {"factorial", "all"}:
+              add_jobs("factorial", instances, core)
+          if suite in {"cs_ablation", "all"}:
+              add_jobs("cs_ablation", ablation_instances, ablation)
+          if suite == "champion_only":
+              add_jobs("champion_only", instances, champion)
+
+          if len(jobs) > 256:
+              raise SystemExit(f"matrix has {len(jobs)} jobs; GitHub Actions allows at most 256")
+          for index, job in enumerate(jobs):
+              job["shard"] = index
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+              handle.write("shards=" + json.dumps(jobs) + "\n")
+          PY
+
+  benchmark-shard:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.prepare.outputs.shards) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ python3 python3-pip
+
+      - name: Configure Release build
+        run: cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O3"
+
+      - name: Build
+        run: cmake --build build -j"$(nproc)"
+
+      - name: Run shard
+        run: |
+          mkdir -p experiments/results/shards
+          extra=()
+          if [ -n "${{ matrix.algorithm }}" ]; then
+            extra+=(--algorithm "${{ matrix.algorithm }}" --cs-strategy "${{ matrix.cs_strategy }}" --local-search "${{ matrix.local_search }}")
+          fi
+          python3 experiments/run_phase3.py \
+            --binary build/MasterDegree \
+            --protocol "${{ inputs.protocol }}" \
+            --suite "${{ matrix.suite }}" \
+            --seeds "${{ matrix.seeds }}" \
+            --instances "${{ matrix.instance }}" \
+            --jobs "$(nproc)" \
+            --output-dir "experiments/results/shard-${{ matrix.shard }}" \
+            --shard-csv "experiments/results/shards/shard-${{ matrix.shard }}.csv" \
+            "${extra[@]}"
+
+      - name: Upload shard CSV
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: experiments/results/shards/shard-${{ matrix.shard }}.csv
+          if-no-files-found: error
+
+  aggregate-and-commit:
+    needs: [prepare, benchmark-shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout public main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download shard CSVs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: experiments/results/shards
+          merge-multiple: true
+
+      - name: Install analysis dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-pip
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pandas numpy scipy matplotlib
+
+      - name: Aggregate shards and regenerate artifacts
+        run: |
+          rm -rf experiments/results/dissertation
+          python3 experiments/aggregate.py \
+            --shards-dir experiments/results/shards \
+            --output-dir experiments/results \
+            --protocol "${{ inputs.protocol }}" \
+            --suite "${{ inputs.suite }}" \
+            --seeds "${{ inputs.seeds }}" \
+            --dissertation-dir experiments/results/dissertation
+          rm -rf experiments/results/shards
+
+      - name: Commit results to public main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A experiments/results
+          if git diff --cached --quiet; then
+            echo "No result changes to commit."
+          else
+            git commit -m "Benchmark results: suite=${{ inputs.suite }} protocol=${{ inputs.protocol }} seeds=${{ inputs.seeds }} (run ${GITHUB_RUN_ID})"
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then break; fi
+              git pull --rebase origin main
+            done
+            git push origin HEAD:main || git rev-parse origin/main
+          fi
+
+      - name: Push dissertation tables and figures to MasterDegree
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: |
+          if [ -z "${PRIVATE_REPO_TOKEN}" ]; then
+            echo "PRIVATE_REPO_TOKEN not set; skipping sync to MasterDegree."
+            exit 0
+          fi
+          src="experiments/results/dissertation"
+          if [ ! -d "$src/tabelas" ] && [ ! -d "$src/imagens" ]; then
+            echo "No dissertation outputs generated; skipping."
+            exit 0
+          fi
+          rm -rf "$RUNNER_TEMP/MasterDegree"
+          git clone --depth 1 --branch main \
+            "https://x-access-token:${PRIVATE_REPO_TOKEN}@github.com/fernandesitalo/MasterDegree.git" \
+            "$RUNNER_TEMP/MasterDegree"
+          cd "$RUNNER_TEMP/MasterDegree"
+          mkdir -p dissertation/estrutura/tabelas dissertation/estrutura/imagens
+          if [ -d "$GITHUB_WORKSPACE/$src/tabelas" ]; then
+            cp "$GITHUB_WORKSPACE/$src/tabelas/"*.tex dissertation/estrutura/tabelas/ 2>/dev/null || true
+          fi
+          if [ -d "$GITHUB_WORKSPACE/$src/imagens" ]; then
+            cp "$GITHUB_WORKSPACE/$src/imagens/"*.pdf dissertation/estrutura/imagens/ 2>/dev/null || true
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dissertation/estrutura/tabelas dissertation/estrutura/imagens
+          if git diff --cached --quiet; then
+            echo "Dissertation tables and figures already up to date."
+            exit 0
+          fi
+          git commit -m "Atualiza tabelas e figuras da dissertação com o benchmark ${{ inputs.suite }}/${{ inputs.protocol }} (run ${GITHUB_RUN_ID})"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
