@@ -69,8 +69,22 @@ bool AddChargingStationsGreedyAndEvaluate::executeForThisRoute(Route &route_, co
         double distance = instance.nodeDist(from, to);
         double neededBattery = distance * instance.getBatteryConsumptionRate();
 
-        // make sure we aren't adding the same CS a lot of times
-        assert(routeWithCS.size() < 500);
+        // Guard against unbounded growth. When the route already contains a charging
+        // station (stations are kept in the route after a previous insertion) and the
+        // next node cannot be reached from it even at full charge, the greedy
+        // backtracks over that station and re-inserts stations before it forever,
+        // alternating stations (e.g. GA + greedy on X-n351-k40). Such a route is
+        // infeasible for this decoder: mark it infeasible instead of aborting.
+        // Every evaluation that stayed below the historical limit of 500 keeps its
+        // previous result; the bound grows with the route so legitimately long
+        // decoded routes are not cut.
+        const size_t routeWithCSLimit = std::max<size_t>(500, 4 * route.size() + 4);
+        if (routeWithCS.size() >= routeWithCSLimit) {
+            route_.removeDepot(instance.getDepotNode());
+            route_.setValidFitness(true);
+            route_.setFitness(INF_DOUBLE_VALUE);
+            return false;
+        }
 
         if (COMPARE_IF_IS_GREATER_OR_EQUAL(currentBattery,neededBattery) && mustGetCS == false) {
             currentBattery -= neededBattery;

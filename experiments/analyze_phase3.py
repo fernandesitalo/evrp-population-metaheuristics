@@ -360,12 +360,20 @@ def pt_sci(value: float) -> str:
     return f"${pt_num(float(mantissa), 2)} \\times 10^{{{int(exponent)}}}$"
 
 
-def merge_shard_csvs(shards_dir: Path, output_csv: Path) -> Path:
+def merge_shard_csvs(shards_dir: Path, output_csv: Path, merge_existing: str = "",
+                     merge_shards_dir: str = "") -> Path:
     frames = []
-    for path in sorted(shards_dir.glob("*.csv")):
-        frames.append(pd.read_csv(path))
-    if not frames:
+    if merge_existing:
+        base = Path(merge_existing)
+        if base.is_file():
+            frames.append(pd.read_csv(base))
+    if merge_shards_dir:
+        for path in sorted(Path(merge_shards_dir).glob("*.csv")):
+            frames.append(pd.read_csv(path))
+    shard_frames = [pd.read_csv(path) for path in sorted(shards_dir.glob("*.csv"))]
+    if not shard_frames:
         raise SystemExit(f"no shard CSV files found in {shards_dir}")
+    frames.extend(shard_frames)
     merged = pd.concat(frames, ignore_index=True)
     merged = merged.drop_duplicates(
         subset=["suite", "instance", "algorithm", "cs_strategy", "local_search", "seed"],
@@ -712,6 +720,10 @@ def main() -> None:
     parser.add_argument("--output-dir", default="experiments/results")
     parser.add_argument("--shards-dir", default="",
                         help="optional directory of shard CSVs to merge before analysis")
+    parser.add_argument("--merge-existing", default="",
+                        help="existing raw CSV kept as base when merging shards (partial reruns)")
+    parser.add_argument("--merge-shards-dir", default="",
+                        help="extra shard CSV directory merged before --shards-dir")
     parser.add_argument("--protocol", default="fast")
     parser.add_argument("--suite", default="all")
     parser.add_argument("--seeds", default="")
@@ -729,7 +741,8 @@ def main() -> None:
     raw_path = (repo / args.raw).resolve()
     if args.shards_dir:
         shards_dir = (repo / args.shards_dir).resolve()
-        raw_path = merge_shard_csvs(shards_dir, output_dir / "phase3_raw.csv")
+        raw_path = merge_shard_csvs(shards_dir, output_dir / "phase3_raw.csv",
+                                   args.merge_existing, args.merge_shards_dir)
 
     df = pd.read_csv(raw_path)
     bks = load_bks((repo / args.bks).resolve())
