@@ -4,16 +4,11 @@ project(MasterDegree)
 set(CMAKE_CXX_STANDARD 17)
 
 # Third-party BRKGA framework: brkgaAPI by Rodrigo F. Toso and Mauricio G. C. Resende.
-# It is not vendored; CMake downloads the official source archive at configure time.
+# The official source archive is kept unmodified in third_party/ and extracted by CMake (see third_party/NOTICE).
 include(FetchContent)
-set(BRKGAAPI_ARCHIVE ${CMAKE_BINARY_DIR}/_third_party/brkgaAPI-src.tar.gz)
-execute_process(
-        COMMAND ${CMAKE_COMMAND} -DDEST=${BRKGAAPI_ARCHIVE} -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchBrkgaApi.cmake
-        RESULT_VARIABLE BRKGAAPI_DOWNLOAD_RESULT
-)
-if(NOT BRKGAAPI_DOWNLOAD_RESULT EQUAL 0)
-    message(FATAL_ERROR "brkgaAPI download failed")
-endif()
+# The official archive is stored in third_party/ because mauricio.resende.info returned
+# corrupted downloads to GitHub Actions runners (SHA-256 mismatch on every attempt).
+set(BRKGAAPI_ARCHIVE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/brkgaAPI-src.tar.gz)
 FetchContent_Declare(brkgaapi
         URL file://${BRKGAAPI_ARCHIVE}
         URL_HASH SHA256=1a66c1b463d4cf8c24fa26c019550111fa4640c751291eb7186dd6d43bd8fd50

@@ -88,6 +88,6 @@ The `CI` workflow (`.github/workflows/ci.yml`) builds the Release binaries and r
 
 ## Third-party code
 
-The BRKGA engine is **brkgaAPI** by Rodrigo F. Toso and Mauricio G. C. Resende. It is not stored in this repository: CMake downloads the official source archive at configure time from <https://mauricio.resende.info/src/brkgaAPI/> (`brkgaAPI-src.tar.gz`, checked by SHA-256). According to the authors' page, brkgaAPI can be used freely for research purposes; commercial use may require a license. The archive also contains `MTRand.h` (Mersenne Twister), copyright Makoto Matsumoto, Takuji Nishimura and Richard J. Wagner, BSD license.
+The BRKGA engine is **brkgaAPI** by Rodrigo F. Toso and Mauricio G. C. Resende. The official source archive `brkgaAPI-src.tar.gz`, downloaded from <https://mauricio.resende.info/src/brkgaAPI/>, is stored unmodified in `third_party/` (see `third_party/NOTICE`). CMake checks its SHA-256 and extracts it at configure time. It is stored here because the official server returned corrupted downloads to GitHub Actions runners. According to the authors' page, brkgaAPI can be used freely for research purposes; commercial use may require a license. The archive also contains `MTRand.h` (Mersenne Twister), copyright Makoto Matsumoto, Takuji Nishimura and Richard J. Wagner, BSD license.
 
 > R. F. Toso and M. G. C. Resende. A C++ application programming interface for biased random-key genetic algorithms. *Optimization Methods and Software*, 30(1):81-93, 2015.
