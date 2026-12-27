@@ -18,6 +18,10 @@ def main() -> None:
     parser.add_argument("--seeds", default="1-20")
     parser.add_argument("--dissertation", action="store_true", default=True)
     parser.add_argument("--no-dissertation", action="store_false", dest="dissertation")
+    parser.add_argument("--merge-existing", default="",
+                        help="existing raw CSV kept as base; shard rows replace rows with the same key")
+    parser.add_argument("--merge-shards-dir", default="",
+                        help="extra directory of shard CSVs (e.g. from a previous run) merged before --shards-dir")
     parser.add_argument("--dissertation-dir", default="",
                         help="write dissertation tables/figures under <dir>/{tabelas,imagens}")
     args = parser.parse_args()
@@ -36,6 +40,10 @@ def main() -> None:
         cmd.append("--dissertation")
     if args.dissertation_dir:
         cmd.extend(["--dissertation-dir", args.dissertation_dir])
+    if args.merge_existing:
+        cmd.extend(["--merge-existing", args.merge_existing])
+    if args.merge_shards_dir:
+        cmd.extend(["--merge-shards-dir", args.merge_shards_dir])
     subprocess.check_call(cmd, cwd=str(repo))
 
 

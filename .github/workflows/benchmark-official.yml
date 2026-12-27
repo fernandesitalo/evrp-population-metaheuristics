@@ -31,9 +31,35 @@ on:
         type: boolean
         required: false
         default: false
+      instances:
+        description: Optional comma-separated instance filter (empty = all instances of the suite)
+        type: string
+        required: false
+        default: ""
+      algorithm:
+        description: Optional algorithm filter, e.g. ga (empty = all)
+        type: string
+        required: false
+        default: ""
+      cs_strategy:
+        description: Optional charging-station strategy filter, e.g. greedy (empty = all)
+        type: string
+        required: false
+        default: ""
+      local_search:
+        description: Optional local-search filter, e.g. none (empty = all)
+        type: string
+        required: false
+        default: ""
+      merge_from_run:
+        description: Optional run id whose shard artifacts are merged in (e.g. a run whose aggregate was skipped)
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: benchmark-official
@@ -51,6 +77,10 @@ jobs:
           SUITE: ${{ inputs.suite }}
           PROTOCOL: ${{ inputs.protocol }}
           SEEDS: ${{ inputs.seeds }}
+          FILTER_INSTANCES: ${{ inputs.instances }}
+          FILTER_ALGORITHM: ${{ inputs.algorithm }}
+          FILTER_CS: ${{ inputs.cs_strategy }}
+          FILTER_LS: ${{ inputs.local_search }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -91,6 +121,31 @@ jobs:
                       seeds.append(int(token))
               return seeds
 
+          def csv_filter(name):
+              return {token.strip() for token in os.environ.get(name, "").split(",") if token.strip()}
+
+          filter_instances = csv_filter("FILTER_INSTANCES")
+          filter_algorithm = csv_filter("FILTER_ALGORITHM")
+          filter_cs = csv_filter("FILTER_CS")
+          filter_ls = csv_filter("FILTER_LS")
+          filtered = bool(filter_instances or filter_algorithm or filter_cs or filter_ls)
+          if filter_instances:
+              unknown = sorted(filter_instances - set(instances))
+              if unknown:
+                  raise SystemExit(f"unknown instances: {unknown}")
+              instances = [name for name in instances if name in filter_instances]
+              ablation_instances = [name for name in ablation_instances if name in filter_instances]
+
+          def keep_config(config):
+              algorithm, cs_strategy, local_search = config
+              return ((not filter_algorithm or algorithm in filter_algorithm)
+                      and (not filter_cs or cs_strategy in filter_cs)
+                      and (not filter_ls or local_search in filter_ls))
+
+          core = [config for config in core if keep_config(config)]
+          champion = [config for config in champion if keep_config(config)]
+          ablation = [config for config in ablation if keep_config(config)]
+
           suite = os.environ["SUITE"]
           protocol = os.environ["PROTOCOL"]
           seeds = parse_seeds(os.environ["SEEDS"])
@@ -99,6 +154,8 @@ jobs:
           def add_jobs(suite_name, selected_instances, configs):
               for instance in selected_instances:
                   if protocol != "official":
+                      if filter_algorithm or filter_cs or filter_ls:
+                          raise SystemExit("algorithm/cs_strategy/local_search filters require protocol=official")
                       jobs.append({
                           "suite": suite_name,
                           "instance": instance,
@@ -128,6 +185,8 @@ jobs:
           if suite == "champion_only":
               add_jobs("champion_only", instances, champion)
 
+          if not jobs:
+              raise SystemExit("filters removed every shard; nothing to run")
           if len(jobs) > 256:
               raise SystemExit(f"matrix has {len(jobs)} jobs; GitHub Actions allows at most 256")
           for index, job in enumerate(jobs):
@@ -202,6 +261,24 @@ jobs:
           path: experiments/results/shards
           merge-multiple: true
 
+      - name: Download shard CSVs from a previous run
+        if: ${{ inputs.merge_from_run != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.merge_from_run }}
+        run: |
+          mkdir -p experiments/results/previous-shards
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'shard-*' --dir "$RUNNER_TEMP/previous-run"
+          find "$RUNNER_TEMP/previous-run" -name '*.csv' -print0 |
+            while IFS= read -r -d '' file; do
+              cp "$file" "experiments/results/previous-shards/$(basename "$(dirname "$file")")-$(basename "$file")"
+            done
+          ls experiments/results/previous-shards | wc -l
+
+      - name: Keep previously committed results for merging
+        run: cp experiments/results/phase3_raw.csv "$RUNNER_TEMP/phase3_raw_previous.csv"
+
       - name: Install analysis dependencies
         run: |
           sudo apt-get update
@@ -212,14 +289,23 @@ jobs:
       - name: Aggregate shards and regenerate artifacts
         run: |
           rm -rf experiments/results/dissertation
+          merge_args=()
+          if [ -n "${{ inputs.instances }}${{ inputs.algorithm }}${{ inputs.cs_strategy }}${{ inputs.local_search }}${{ inputs.merge_from_run }}" ]; then
+            # Partial rerun: keep rows already committed (and from merge_from_run), new shards win on the same key.
+            merge_args+=(--merge-existing "$RUNNER_TEMP/phase3_raw_previous.csv")
+            if [ -d experiments/results/previous-shards ]; then
+              merge_args+=(--merge-shards-dir experiments/results/previous-shards)
+            fi
+          fi
           python3 experiments/aggregate.py \
             --shards-dir experiments/results/shards \
+            "${merge_args[@]}" \
             --output-dir experiments/results \
             --protocol "${{ inputs.protocol }}" \
             --suite "${{ inputs.suite }}" \
             --seeds "${{ inputs.seeds }}" \
             --dissertation-dir experiments/results/dissertation
-          rm -rf experiments/results/shards
+          rm -rf experiments/results/shards experiments/results/previous-shards
 
       - name: Commit results to public main
         run: |

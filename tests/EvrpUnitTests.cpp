@@ -1183,6 +1183,32 @@ static void testBrkgaRvndIntegration(const Instance &instance) {
     expectTrue(official.isFeasible(), "BRKGA-opt with hybrid CS and RVND should finish officially feasible");
 }
 
+// Regression: a GA route that already contains a charging station from which the
+// next customer is unreachable even at full charge made the greedy decoder
+// backtrack and re-insert stations forever (assert routeWithCS.size() < 500).
+static void testGreedyStationPingPongIsInfeasible() {
+    Instance instance("instances/2020Contest/adapted/X-n351-k40.evrp", 1.5);
+    const vector<int> pingPongRoute = {131, 31, 176, 85, 75, 229, 284, 102, 9};
+    expectTrue(instance.isChargingStation(31), "node 31 of X-n351-k40 should be a charging station");
+
+    Route route(pingPongRoute, false);
+    AddChargingStationsGreedyAndEvaluate greedy;
+    const auto started = chrono::steady_clock::now();
+    const bool decoded = greedy.executeForThisRoute(route, instance);
+    const double seconds = chrono::duration<double>(chrono::steady_clock::now() - started).count();
+    expectTrue(!decoded, "greedy CS insertion should report the ping-pong route as not decoded");
+    expectTrue(isinf(route.getOnlyFitness()), "greedy CS insertion should penalize the ping-pong route as infeasible");
+    expectTrue(seconds < 5.0, "greedy CS insertion should stop the station ping-pong quickly");
+
+    // A route without the unreachable station leg must still decode normally.
+    vector<int> customers = instance.getCustomersVector();
+    vector<int> sample(customers.begin(), customers.begin() + 4);
+    Route normal(sample, false);
+    const bool normalDecoded = greedy.executeForThisRoute(normal, instance);
+    expectTrue(normalDecoded && isfinite(normal.getOnlyFitness()),
+               "greedy CS insertion should still decode a short customer route");
+}
+
 int runEvrpUnitTests() {
     gFailures = 0;
     gChecks = 0;
@@ -1198,6 +1224,7 @@ int runEvrpUnitTests() {
     testTwoOptCompleteDoesNotCrash(instance);
     testRvndNeighborhoods(instance);
     testChargingStationStrategies(instance);
+    testGreedyStationPingPongIsInfeasible();
     testFleetHeaderParsing();
     testFleetRepair(instance);
     testDistanceCacheAndTightFleetPacking();
