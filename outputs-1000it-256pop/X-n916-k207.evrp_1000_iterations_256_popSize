@@ -1,0 +1,75 @@
+maxGenerations 1000
+seed 1
+popSize 256
+crossoverRate 0.95
+mutationRate 0.1
+used-strategies-pieces: [NearestNeighborClustering,MutationHeuristicSwapImpl,MutationHeuristicMoveImpl,SelectionProposedMethodImpl,LocalSearchRearrangeCustomers,LocalSearchTwoOptShortImpl,CrossoverProposedMethodOne,AddChargingStationsGreedyAndEvaluate,MakeFeasibleProposedMethodImpl]
+iterationNumber	IterationTime(ms)	AveragePopulationFitness	WorstPopulationFitness	BestPopulationFitness
+1	4232.84	381008	381122	366629	
+2	3976.25	382534	382662	366260	
+3	3951.31	inf	inf	366256	
+4	3981.44	inf	inf	366227	
+18	3992.39	inf	inf	366218	
+57	3921.93	inf	inf	366203	
+59	3934.82	inf	inf	366192	
+84	3883.36	inf	inf	366190	
+114	3812.97	inf	inf	366183	
+115	3844.67	inf	inf	366167	
+152	3780.6	inf	inf	366166	
+234	3759.85	inf	inf	366166	
+240	3740.6	inf	inf	366146	
+271	3993.22	366197	366198	366133	
+280	3921.4	inf	inf	366132	
+282	3859.14	inf	inf	366129	
+287	3909.63	inf	inf	366094	
+290	3909.52	inf	inf	366060	
+294	3914.24	inf	inf	366059	
+297	3928.53	inf	inf	366053	
+307	3907.52	inf	inf	366052	
+321	3935.78	inf	inf	366051	
+322	3954.3	inf	inf	366048	
+350	3882.16	inf	inf	366015	
+355	3865.5	inf	inf	366013	
+356	3818	inf	inf	366007	
+357	3873.71	inf	inf	365967	
+360	3860.01	inf	inf	365964	
+361	3837.78	inf	inf	365963	
+379	3838.22	inf	inf	365960	
+390	3812.99	inf	inf	365959	
+395	3979.57	365993	365994	365919	
+396	3961.23	inf	inf	365911	
+405	3978.27	inf	inf	365910	
+409	3897.81	inf	inf	365898	
+420	3890.52	inf	inf	365896	
+421	3854.26	inf	inf	365886	
+422	3905.35	inf	inf	365882	
+431	3850.21	inf	inf	365875	
+432	3824.96	inf	inf	365871	
+434	3874.65	inf	inf	365854	
+450	3891.2	inf	inf	365850	
+460	3815.71	inf	inf	365840	
+462	3831.94	inf	inf	365819	
+463	3856.98	inf	inf	365723	
+468	3832.02	inf	inf	365713	
+495	3775.19	inf	inf	365710	
+499	3786.12	inf	inf	365703	
+512	3741.41	inf	inf	365697	
+518	3751.61	inf	inf	365694	
+533	3805.15	inf	inf	365693	
+557	3965.13	365841	365842	365682	
+568	3984.41	inf	inf	365677	
+627	3910.39	inf	inf	365670	
+633	3884.37	inf	inf	365666	
+634	3865.34	inf	inf	365665	
+832	3732.92	inf	inf	365655	
+833	3718.88	inf	inf	365655	
+843	3949.85	365702	365702	365637	
+987	3861.41	inf	inf	365627	
+988	3786.35	inf	inf	365617	
+1000	3779.31	inf	inf	365617	
+improved GSGA: 365617
+battery violations	: 0
+capacity violations	: 0
+time violations		: 0
+number routes		: 228
+chromosome: 

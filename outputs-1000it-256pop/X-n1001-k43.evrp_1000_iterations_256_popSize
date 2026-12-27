@@ -1,0 +1,97 @@
+maxGenerations 1000
+seed 1
+popSize 256
+crossoverRate 0.95
+mutationRate 0.1
+used-strategies-pieces: [NearestNeighborClustering,MutationHeuristicSwapImpl,MutationHeuristicMoveImpl,SelectionProposedMethodImpl,LocalSearchRearrangeCustomers,LocalSearchTwoOptShortImpl,CrossoverProposedMethodOne,AddChargingStationsGreedyAndEvaluate,MakeFeasibleProposedMethodImpl]
+iterationNumber	IterationTime(ms)	AveragePopulationFitness	WorstPopulationFitness	BestPopulationFitness
+1	21761.9	147992	148344	103309	
+2	21559.2	147573	147959	98613	
+3	21530.8	147642	148044	96628.2	
+4	21739.6	147769	148175	96260.8	
+5	21538.1	inf	inf	96199.5	
+6	21069.1	inf	inf	96165.8	
+7	20683.2	inf	inf	96155.4	
+8	20212.8	inf	inf	96155.2	
+9	20135.4	inf	inf	96136.1	
+10	20218.7	inf	inf	96132.6	
+49	16890.1	inf	inf	96130	
+50	16881.2	inf	inf	95922	
+51	16939.7	inf	inf	95905.6	
+83	15733.8	inf	inf	95894.2	
+84	16380.7	inf	inf	95868.5	
+94	14674.3	inf	inf	95773.2	
+95	14551	inf	inf	95670.4	
+96	14671.2	inf	inf	95605.7	
+97	14614.2	inf	inf	95597.8	
+98	15025.6	inf	inf	95592.7	
+129	15470	inf	inf	95536.6	
+130	15530.1	inf	inf	95304.7	
+131	15544.3	inf	inf	95283	
+132	15582.3	inf	inf	95281.9	
+140	15180.6	inf	inf	95276.8	
+141	15274.5	inf	inf	95242.8	
+146	15181.2	inf	inf	95237.9	
+147	15267.5	inf	inf	95224.3	
+148	15321.2	inf	inf	95204.7	
+149	15278.3	inf	inf	95199.1	
+150	15236.7	inf	inf	95195.7	
+151	15352	inf	inf	95143.2	
+152	15244.6	inf	inf	95141.9	
+201	14852.3	inf	inf	95100.7	
+202	14805.9	inf	inf	95098.3	
+203	14923.4	inf	inf	95092.4	
+204	14547.8	inf	inf	95092.2	
+255	21029.8	inf	inf	95042.1	
+256	20727.5	inf	inf	95029.6	
+336	17019.7	inf	inf	94987.4	
+337	17046.3	inf	inf	94894.1	
+338	17010.4	inf	inf	94885.1	
+387	18677.6	inf	inf	94870.3	
+395	20589.2	inf	inf	94854.3	
+396	20543.1	inf	inf	94802.4	
+407	20314.4	inf	inf	94800.8	
+408	20289.6	inf	inf	94715.6	
+463	16357	inf	inf	94701	
+477	20184.8	inf	inf	94646.5	
+478	20285.6	inf	inf	94601	
+479	20283	inf	inf	94519.3	
+480	20294.5	inf	inf	94514.7	
+484	20105.2	inf	inf	94356.5	
+485	20211.6	inf	inf	94216.8	
+486	19259.8	inf	inf	94153.5	
+524	18188.3	inf	inf	94137.4	
+534	18475.3	inf	inf	94137	
+560	17280.1	inf	inf	94107.9	
+561	17292.3	inf	inf	94097.9	
+572	17088.8	inf	inf	94009.8	
+588	17171.5	inf	inf	93999.1	
+601	17214.4	inf	inf	93921.5	
+602	16709.9	inf	inf	93896.5	
+603	16748.5	inf	inf	93890.2	
+620	15651.6	inf	inf	93883	
+621	15738.3	inf	inf	93842.6	
+622	15679.7	inf	inf	93841.9	
+626	15666.6	inf	inf	93839.8	
+627	15690.1	inf	inf	93831	
+628	15753.5	inf	inf	93830.2	
+640	14538.8	inf	inf	93822.2	
+644	14499.7	inf	inf	93800.3	
+674	15586.1	inf	inf	93780	
+675	15456.7	inf	inf	93761.7	
+677	15532.4	inf	inf	93754.2	
+678	15863.4	inf	inf	93678	
+679	15892.3	inf	inf	93675.4	
+702	15667.8	inf	inf	93672.8	
+703	15516.8	inf	inf	93651.5	
+704	15617.1	inf	inf	93640.3	
+771	13278.2	inf	inf	93623.4	
+969	20971.5	inf	inf	93620.1	
+972	20532	inf	inf	93601.1	
+1000	21003.4	93678.3	93679	93601.1	
+improved GSGA: 93601.1
+battery violations	: 0
+capacity violations	: 0
+time violations		: 0
+number routes		: 44
+chromosome: 

@@ -1,0 +1,19 @@
+maxGenerations 1000
+seed 1
+popSize 256
+crossoverRate 0.95
+mutationRate 0.1
+used-strategies-pieces: [NearestNeighborClustering,MutationHeuristicSwapImpl,MutationHeuristicMoveImpl,SelectionProposedMethodImpl,LocalSearchRearrangeCustomers,LocalSearchTwoOptShortImpl,CrossoverProposedMethodOne,AddChargingStationsGreedyAndEvaluate,MakeFeasibleProposedMethodImpl]
+iterationNumber	IterationTime(ms)	AveragePopulationFitness	WorstPopulationFitness	BestPopulationFitness
+1	220.428	1153.46	1157.83	598.849	
+2	456.843	750.225	751.431	597.095	
+3	381.776	756.783	758.062	594.32	
+119	256.338	638.884	639.238	594.03	
+120	247.781	666.849	667.431	592.983	
+1000	237.687	818.346	820.121	592.983	
+improved GSGA: 592.983
+battery violations	: 0
+capacity violations	: 0
+time violations		: 0
+number routes		: 3
+chromosome: 

@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Merge benchmark shards and regenerate summaries, statistics, tables, and figures."""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shards-dir", default="experiments/results/shards")
+    parser.add_argument("--output-dir", default="experiments/results")
+    parser.add_argument("--protocol", default="official")
+    parser.add_argument("--suite", default="all")
+    parser.add_argument("--seeds", default="1-20")
+    parser.add_argument("--dissertation", action="store_true", default=True)
+    parser.add_argument("--no-dissertation", action="store_false", dest="dissertation")
+    args = parser.parse_args()
+
+    repo = Path(__file__).resolve().parents[1]
+    cmd = [
+        sys.executable,
+        str(repo / "experiments" / "analyze_phase3.py"),
+        "--shards-dir", args.shards_dir,
+        "--output-dir", args.output_dir,
+        "--protocol", args.protocol,
+        "--suite", args.suite,
+        "--seeds", args.seeds,
+    ]
+    if args.dissertation:
+        cmd.append("--dissertation")
+    subprocess.check_call(cmd, cwd=str(repo))
+
+
+if __name__ == "__main__":
+    main()

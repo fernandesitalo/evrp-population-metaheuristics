@@ -1,0 +1,101 @@
+maxGenerations 1000
+seed 1
+popSize 256
+crossoverRate 0.95
+mutationRate 0.1
+used-strategies-pieces: [NearestNeighborClustering,MutationHeuristicSwapImpl,MutationHeuristicMoveImpl,SelectionProposedMethodImpl,LocalSearchRearrangeCustomers,LocalSearchTwoOptShortImpl,CrossoverProposedMethodOne,AddChargingStationsGreedyAndEvaluate,MakeFeasibleProposedMethodImpl]
+iterationNumber	IterationTime(ms)	AveragePopulationFitness	WorstPopulationFitness	BestPopulationFitness
+1	3598.57	inf	inf	176015	
+2	3336.78	inf	inf	175838	
+3	3341.15	inf	inf	175832	
+4	3337.44	inf	inf	175821	
+5	3361.29	184782	184852	175810	
+11	3361.89	inf	inf	175798	
+12	3356.5	inf	inf	175795	
+13	3362.55	inf	inf	175760	
+16	3318.43	inf	inf	175759	
+23	3330.38	inf	inf	175755	
+33	3337.48	inf	inf	175755	
+44	3311.57	inf	inf	175754	
+61	3279.81	inf	inf	175751	
+62	3262.92	inf	inf	175748	
+64	3278.1	inf	inf	175746	
+67	3259.66	inf	inf	175732	
+100	3258.33	inf	inf	175732	
+105	3237.26	inf	inf	175704	
+140	3214.59	inf	inf	175699	
+178	3367.09	inf	inf	175655	
+180	3326.32	inf	inf	175649	
+186	3319.81	inf	inf	175638	
+187	3358.96	inf	inf	175634	
+191	3353.4	inf	inf	175605	
+196	3301.99	inf	inf	175597	
+207	3316.15	inf	inf	175592	
+208	3292.79	inf	inf	175591	
+209	3264.2	inf	inf	175589	
+211	3288	inf	inf	175542	
+224	3300.78	inf	inf	175536	
+227	3261.3	inf	inf	175509	
+229	3274.43	inf	inf	175507	
+235	3242.71	inf	inf	175499	
+246	3218.65	inf	inf	175476	
+247	3251.78	inf	inf	175475	
+278	3227.61	inf	inf	175471	
+284	3260.58	inf	inf	175456	
+289	3190.64	inf	inf	175450	
+306	3211.63	inf	inf	175419	
+307	3232.35	inf	inf	175414	
+309	3190.72	inf	inf	175413	
+323	3167.38	inf	inf	175398	
+324	3209.87	inf	inf	175396	
+348	3205.55	inf	inf	175391	
+373	3339.96	175405	175405	175374	
+374	3371.75	175421	175421	175368	
+379	3359.81	175431	175432	175355	
+380	3356.76	inf	inf	175353	
+398	3346.6	inf	inf	175275	
+399	3314.11	inf	inf	175272	
+409	3327.95	inf	inf	175272	
+413	3335.83	inf	inf	175258	
+416	3306.31	inf	inf	175254	
+426	3348.33	inf	inf	175253	
+429	3316	inf	inf	175229	
+430	3332.17	inf	inf	175228	
+460	3290.13	inf	inf	175223	
+471	3302.97	inf	inf	175221	
+496	3257.49	inf	inf	175211	
+497	3228.7	inf	inf	175161	
+512	3257.76	inf	inf	175160	
+513	3229.02	inf	inf	175160	
+518	3234.91	inf	inf	175155	
+519	3237.42	inf	inf	175023	
+534	3242.34	inf	inf	175008	
+535	3226.65	inf	inf	175003	
+543	3359.18	175051	175051	175000	
+565	3287.11	inf	inf	174998	
+581	3239.25	inf	inf	174985	
+598	3230.52	inf	inf	174979	
+625	3213.9	inf	inf	174970	
+626	3231.12	inf	inf	174928	
+660	3178.46	inf	inf	174926	
+661	3161.7	inf	inf	174925	
+680	3191.05	inf	inf	174913	
+709	3136.63	inf	inf	174910	
+710	3156.01	inf	inf	174909	
+721	3208.11	inf	inf	174896	
+744	3131.66	inf	inf	174889	
+788	3084.94	inf	inf	174887	
+789	3121.24	inf	inf	174885	
+808	3363.97	174894	174894	174881	
+809	3333.92	175021	175022	174878	
+852	3295.07	inf	inf	174873	
+894	3248.58	inf	inf	174870	
+911	3232.69	174870	174870	174870	
+913	3338.24	174929	174930	174866	
+1000	3271.46	inf	inf	174866	
+improved GSGA: 174866
+battery violations	: 0
+capacity violations	: 0
+time violations		: 0
+number routes		: 190
+chromosome: 

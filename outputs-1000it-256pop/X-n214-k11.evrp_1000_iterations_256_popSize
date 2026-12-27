@@ -1,0 +1,53 @@
+maxGenerations 1000
+seed 1
+popSize 256
+crossoverRate 0.95
+mutationRate 0.1
+used-strategies-pieces: [NearestNeighborClustering,MutationHeuristicSwapImpl,MutationHeuristicMoveImpl,SelectionProposedMethodImpl,LocalSearchRearrangeCustomers,LocalSearchTwoOptShortImpl,CrossoverProposedMethodOne,AddChargingStationsGreedyAndEvaluate,MakeFeasibleProposedMethodImpl]
+iterationNumber	IterationTime(ms)	AveragePopulationFitness	WorstPopulationFitness	BestPopulationFitness
+1	3649.25	17069.3	17074.2	16441.2	
+2	3535.08	16235.7	16238.3	15900.9	
+3	3498.03	16530.2	16537	15671.2	
+4	3463.59	16263.7	16268.4	15660.3	
+5	3489.07	inf	inf	15632.9	
+11	3085.65	inf	inf	15616	
+13	3274.96	inf	inf	15605.4	
+20	3197.3	inf	inf	15558.6	
+21	3216.36	inf	inf	15529	
+22	3006.36	inf	inf	15392.5	
+23	2991.96	inf	inf	15390.6	
+27	2963.01	inf	inf	15387.4	
+28	2962.93	inf	inf	15225.8	
+29	2981.93	inf	inf	15193.3	
+96	2204.95	inf	inf	15172.2	
+97	2181.47	inf	inf	15065	
+98	2514.92	inf	inf	15063.5	
+194	2779.68	inf	inf	15045.8	
+195	2818.85	inf	inf	15028.9	
+200	2739.91	inf	inf	14985.3	
+236	2934.33	inf	inf	14948.5	
+315	2531.76	inf	inf	14939.2	
+353	2863.82	inf	inf	14917	
+358	3366.46	15254.6	15257.2	14915.7	
+359	3401.57	15374.1	15377.7	14907.5	
+360	3384.49	15990.2	15999.1	14854.6	
+366	3432.9	15385.3	15389.5	14850.7	
+379	2853.12	inf	inf	14850.7	
+444	3177.95	inf	inf	14802.5	
+445	3234.86	inf	inf	14798	
+459	2853.39	inf	inf	14796.8	
+645	2861.32	inf	inf	14793.8	
+646	2803.11	inf	inf	14793	
+647	2846.14	inf	inf	14791.8	
+660	3043.25	inf	inf	14788.2	
+829	2680.65	14786.2	14786.2	14786.2	
+830	3383.23	14898.4	14899.4	14772.7	
+846	2819.9	inf	inf	14769.5	
+860	3195.29	inf	inf	14763.7	
+1000	2681.3	inf	inf	14763.7	
+improved GSGA: 14763.7
+battery violations	: 0
+capacity violations	: 0
+time violations		: 0
+number routes		: 12
+chromosome: 
