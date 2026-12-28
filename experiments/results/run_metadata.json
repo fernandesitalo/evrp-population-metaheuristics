@@ -1,0 +1,33 @@
+{
+  "git_commit_sha": "d398de35d54eb88c725ab39bb337f8043a9d3582",
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "compiler_flags": "-O3",
+  "cmake_build_type": "Release",
+  "protocol": "official",
+  "suite": "factorial",
+  "seed_range": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "utc_timestamp": "2026-12-28T12:02:30Z",
+  "raw_csv": "/home/runner/work/evrp-population-metaheuristics/evrp-population-metaheuristics/experiments/results/phase3_raw.csv",
+  "official_formula": "25000 * n, n = |I| + 1 + |F| = customers + depot + charging stations"
+}

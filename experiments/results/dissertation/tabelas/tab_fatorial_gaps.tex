@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\caption{Desvio percentual médio em relação aos mínimos da competição IEEE WCCI 2020 (20 sementes por configuração) para as oito configurações avaliadas nas 17 instâncias. Instâncias marcadas com $\dagger$ apresentaram $0\%$ de factibilidade por excederem o limite de frota \texttt{VEHICLES} sob o orçamento oficial IEEE WCCI 2020 de $25000 \times n$ avaliações.}
+\label{tab:res-fatorial-gaps}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Instância & BRKGA-S & BRKGA-DP & BRKGA-O & BRKGA-O+R & GA & GSGA & GSGA-R & GSGA-R-H \\
+\midrule
+E-n22-k4 & 102,14 & 58,90 & 28,74 & 28,74 & 4,39 & 2,75 & 0,20 & \textbf{0,08} \\
+E-n23-k3 & 141,92 & 70,81 & 44,72 & 44,72 & 3,28 & 4,30 & 1,87 & \textbf{1,12} \\
+E-n30-k3 & 195,55 & 84,06 & 62,43 & 62,43 & 6,47 & 6,84 & \textbf{0,64} & \textbf{0,64} \\
+E-n33-k4 & 199,13 & 82,50 & 40,88 & 40,88 & 4,78 & 3,32 & \textbf{1,33} & 1,38 \\
+E-n51-k5 & 247,53 & 142,67 & 106,27 & 106,27 & 16,21 & 11,95 & 3,44 & \textbf{3,08} \\
+E-n76-k7 & 337,40 & 72,16 & 153,09 & 153,09 & 25,77 & 13,51 & 2,30 & \textbf{2,30} \\
+E-n101-k8 & 392,74 & 88,98 & 188,18 & 188,18 & 29,67 & 14,37 & 1,68 & \textbf{1,64} \\
+\midrule
+X-n143-k7 & 896,11 & 150,60 & 278,29 & 278,29 & 49,87 & 16,02 & 6,28 & \textbf{6,08} \\
+X-n214-k11 & 134,29 & 133,44 & 269,58 & 269,58 & 60,04 & 18,11 & \textbf{3,01} & 3,07 \\
+X-n351-k40 & 163,97 & 163,80 & 139,72 & 139,72 & 36,43 & 11,90 & \textbf{0,27} & 0,48 \\
+X-n459-k26 & 168,06 & 169,84 & 385,30 & 385,30 & 67,64 & 14,96 & \textbf{1,91} & 2,12 \\
+X-n573-k30 & 68,25 & 68,68 & 172,04 & 172,04 & 56,26 & 15,07 & 0,97 & \textbf{0,90} \\
+X-n685-k75 & 174,81 & 172,36 & 144,38 & 144,38 & 38,66 & 11,10 & \textbf{0,04} & 0,08 \\
+X-n749-k98 & 153,59 & 152,47 & 116,83 & 116,83 & 34,62 & 9,79 & -1,04 & \textbf{-1,14} \\
+X-n819-k171 & 120,87 & 11,01 & 76,83 & 76,83 & 17,00 & 7,51 & \textbf{0,57} & 0,63 \\
+X-n916-k207 & 76,49 & 15,64 & 55,66 & 55,66 & 15,18 & 7,61 & \textbf{0,48} & 0,53 \\
+X-n1001-k43 & 383,55 & 99,92 & 279,73 & 279,73 & 85,48 & 11,83 & 0,29 & \textbf{0,16} \\
+\midrule
+Média \texttt{E-*} (7) & 230,92 & 85,72 & 89,19 & 89,19 & 12,94 & 8,15 & 1,64 & 1,46 \\
+Média \texttt{X-*} fact. (10) & 234,00 & 113,77 & 191,84 & 191,84 & 46,12 & 12,39 & 1,28 & 1,29 \\
+Média 17 fact. & 232,73 & 102,22 & 149,57 & 149,57 & 32,46 & 10,64 & 1,43 & 1,36 \\
+Posto Friedman & 7,53 & 6,00 & 6,21 & 6,21 & 3,94 & 3,12 & 1,56 & 1,44 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\footnotesize{\textit{Legenda:} BRKGA-S = \texttt{BRKGA-Simple}; BRKGA-O = \texttt{BRKGA-Opt}; BRKGA-O+R = \texttt{BRKGA-Opt+RVND}; GSGA-R = \texttt{GSGA-RVND} (guloso); GSGA-R-H = \texttt{GSGA-RVND-Hybrid}. Valores em negrito indicam o menor desvio médio na instância.}
+\end{table}

@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\caption{Desempenho detalhado da configuração vencedora (\texttt{GSGA-RVND-Hybrid}, 20 sementes) nas 17 instâncias do benchmark IEEE WCCI 2020, comparando os resultados contra os mínimos oficiais da competição de 2020 e os melhores valores conhecidos verificados de 2022--2026 (BKS).}
+\label{tab:res-melhor-config}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcrrrrrrrrr}
+\toprule
+Instância & $k$ & Mín. 2020 & BKS 22--26 & Melhor & Média & DP & Gap 2020 (\%) & Gap BKS (\%) & Fact. (\%) & Tempo (s) \\
+\midrule
+E-n22-k4 & 4 & 384,67 & 384,67 & 384,68 & 384,98 & 0,38 & 0,00 & 0,00 & 100 & 3,05 \\
+E-n23-k3 & 3 & 571,94 & 571,94 & 571,95 & 578,34 & 5,36 & 0,00 & 0,00 & 100 & 3,51 \\
+E-n30-k3 & 4 & 509,47 & 509,47 & 512,72 & 512,72 & 0,00 & 0,64 & 0,64 & 100 & 4,33 \\
+E-n33-k4 & 4 & 840,14 & 840,14 & 850,35 & 851,76 & 1,28 & 1,22 & 1,22 & 100 & 4,18 \\
+E-n51-k5 & 5 & 529,90 & 529,90 & 533,62 & 546,24 & 6,85 & 0,70 & 0,70 & 100 & 8,63 \\
+E-n76-k7 & 7 & 692,64 & 692,64 & 699,95 & 708,54 & 6,01 & 1,06 & 1,06 & 100 & 15,29 \\
+E-n101-k8 & 8 & 839,29 & 834,22 & 844,87 & 853,02 & 6,35 & 0,66 & 1,28 & 100 & 26,56 \\
+\midrule
+X-n143-k7 & 7 & 16028,05 & 15877,50 & 16304,30 & 17002,85 & 442,97 & 1,72 & 2,69 & 100 & 36,87 \\
+X-n214-k11 & 11 & 11323,56 & 11090,28 & 11412,50 & 11671,73 & 137,58 & 0,79 & 2,91 & 100 & 45,14 \\
+X-n351-k40 & 40 & 27064,88 & 26370,42 & 26988,90 & 27195,69 & 106,53 & -0,28 & 2,35 & 100 & 60,50 \\
+X-n459-k26 & 26 & 25370,80 & 24465,89 & 25554,80 & 25907,86 & 171,43 & 0,73 & 4,45 & 100 & 100,14 \\
+X-n573-k30 & 30 & 51929,24 & 51234,65 & 52055,90 & 52398,89 & 136,07 & 0,24 & 1,60 & 100 & 79,51 \\
+X-n685-k75 & 75 & 71345,40 & 69415,64 & 70688,00 & 71401,14 & 302,78 & -0,92 & 1,83 & 100 & 219,18 \\
+X-n749-k98 & 98 & 81002,01 & 78809,51 & 79681,80 & 80079,16 & 216,95 & -1,63 & 1,11 & 100 & 179,08 \\
+X-n819-k171 & 171 & 164289,95 & 159864,38 & 164348,00 & 165318,75 & 410,88 & 0,04 & 2,80 & 100 & 135,26 \\
+X-n916-k207 & 207 & 341649,91 & 332309,16 & 342398,00 & 343468,10 & 680,84 & 0,22 & 3,04 & 100 & 129,65 \\
+X-n1001-k43 & 43 & 77476,36 & 74893,30 & 77107,30 & 77600,18 & 261,18 & -0,48 & 2,96 & 100 & 263,20 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\footnotesize{\textit{Notas:} $k$ corresponde ao campo \texttt{VEHICLES} do cabeçalho oficial (note-se $k=4$ em \texttt{E-n30-k3}). Gap 2020 e Gap BKS referem-se ao melhor valor obtido dentre as 20 sementes. Os BKS 2022--2026 incorporam resultados de HHASA-TS~\cite{rodriguezesparza2024hhasa}, Woller et al.~\cite{woller2025vns} e b-LAHC~\cite{qin2026blahc}.}
+\end{table}

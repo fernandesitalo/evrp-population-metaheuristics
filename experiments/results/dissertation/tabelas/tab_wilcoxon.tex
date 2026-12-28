@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{Comparações pareadas pelo teste de postos sinalizados de Wilcoxon com correção de Holm-Bonferroni entre as oito configurações nas 17 instâncias (teste global de Friedman: $\chi^2 = 107,54$, $p = $2,97 \times 10^{-20}$$).}
+\label{tab:res-wilcoxon}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrr@{\qquad}llrr}
+\toprule
+Par (A vs. B) & $W$ & $p$ bruto & $p$ Holm & Par (A vs. B) & $W$ & $p$ bruto & $p$ Holm \\
+\midrule
+BRKGA-DP vs. BRKGA-O & 45,0 & 0,1454 & 0,5817 & BRKGA-O+R vs. GA & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-DP vs. BRKGA-O+R & 45,0 & 0,1454 & 0,5817 & BRKGA-O+R vs. GSGA & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-DP vs. BRKGA-S & 10,0 & $6,56 \times 10^{-4}$ & \textbf{0,0052} & BRKGA-O+R vs. GSGA-R & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-DP vs. GA & 11,0 & $8,39 \times 10^{-4}$ & \textbf{0,0059} & BRKGA-O+R vs. GSGA-R-H & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-DP vs. GSGA & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} & BRKGA-S vs. GA & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-DP vs. GSGA-R & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} & BRKGA-S vs. GSGA & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-DP vs. GSGA-R-H & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} & BRKGA-S vs. GSGA-R & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-O vs. BRKGA-O+R & 0,0 & 1,0000 & 1,0000 & BRKGA-S vs. GSGA-R-H & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-O vs. BRKGA-S & 34,0 & 0,0448 & 0,2686 & GA vs. GSGA & 3,0 & $7,63 \times 10^{-5}$ & \textbf{$6,87 \times 10^{-4}$} \\
+BRKGA-O vs. GA & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} & GA vs. GSGA-R & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-O vs. GSGA & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} & GA vs. GSGA-R-H & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-O vs. GSGA-R & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} & GSGA vs. GSGA-R & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-O vs. GSGA-R-H & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} & GSGA vs. GSGA-R-H & 0,0 & $1,53 \times 10^{-5}$ & \textbf{$4,27 \times 10^{-4}$} \\
+BRKGA-O+R vs. BRKGA-S & 34,0 & 0,0448 & 0,2686 & GSGA-R vs. GSGA-R-H & 65,0 & 0,8767 & 1,0000 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\footnotesize{\textit{Nota:} Valores de $p$ ajustados por Holm-Bonferroni em negrito indicam diferença estatisticamente significativa ao nível $\alpha = 0{,}05$.}
+\end{table}

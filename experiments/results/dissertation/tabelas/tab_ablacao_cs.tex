@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\caption{Ablação das estratégias de inserção de estações de recarga no \texttt{GSGA-RVND} (20 sementes por instância) nas dez instâncias de avaliação, reportando o desvio médio em relação aos mínimos de 2020 (\%) e o tempo médio de execução (s).}
+\label{tab:res-ablacao-cs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Gulosa} & \multicolumn{2}{c}{PD} & \multicolumn{2}{c}{Dijkstra} & \multicolumn{2}{c}{Híbrida} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Instância & Gap (\%) & Tempo (s) & Gap (\%) & Tempo (s) & Gap (\%) & Tempo (s) & Gap (\%) & Tempo (s) \\
+\midrule
+E-n22-k4 & 0,20 & 2,22 & \textbf{-1,08} & 43,70 & -0,97 & 24,14 & 0,08 & 1,68 \\
+E-n23-k3 & 1,87 & 5,85 & \textbf{-0,47} & 118,16 & \textbf{-0,47} & 68,07 & 1,12 & 4,23 \\
+E-n30-k3 & 0,64 & 5,81 & \textbf{-0,83} & 61,22 & \textbf{-0,83} & 46,83 & 0,64 & 3,42 \\
+E-n33-k4 & 1,33 & 3,29 & \textbf{-0,26} & 98,70 & -0,19 & 67,63 & 1,38 & 2,54 \\
+E-n51-k5 & 3,44 & 11,20 & \textbf{-0,31} & 177,79 & -0,14 & 93,61 & 3,08 & 11,13 \\
+E-n76-k7 & 2,30 & 26,58 & 0,62 & 263,12 & \textbf{0,36} & 148,48 & 2,30 & 19,30 \\
+E-n101-k8 & 1,68 & 20,97 & -0,25 & 767,10 & \textbf{-0,30} & 279,93 & 1,64 & 35,50 \\
+\midrule
+X-n143-k7 & 6,28 & 27,56 & \textbf{2,93} & 967,68 & 3,10 & 380,74 & 6,08 & 21,14 \\
+X-n214-k11 & 3,01 & 38,97 & 2,04 & 3162,94 & \textbf{2,02} & 1336,21 & 3,07 & 58,60 \\
+X-n459-k26 & 1,91 & 130,56 & 6,48 & 23,79 & \textbf{1,16} & 5333,08 & 2,12 & 118,54 \\
+\midrule
+Média (2020) & 2,27 & 27,30 & 0,89 & 568,42 & 0,37 & 777,87 & 2,15 & 27,61 \\
+Média (BKS 22--26) & 3,02 & --- & 1,65 & --- & 1,12 & --- & 2,91 & --- \\
+Factibilidade (\%) & 100,0 & --- & 17,5 & --- & 13,5 & --- & 100,0 & --- \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\footnotesize{\textit{Nota:} Os desvios são médias sobre as sementes de cada par instância--estratégia.}
+\end{table}
